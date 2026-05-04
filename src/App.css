@@ -27,15 +27,12 @@
     z-index: 50;
 }
 
-.header-icon {
-    width: 26px;
-    height: 26px;
-    background: linear-gradient(135deg, #4f6ef7, #818cf8);
-    border-radius: 7px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.header-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
     flex-shrink: 0;
+    display: block;
 }
 
 .header-name {
