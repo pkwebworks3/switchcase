@@ -442,3 +442,80 @@
 .split-panel   { animation: fadeIn 0.35s ease both; }
 .btns-inside   { animation: fadeIn 0.35s 0.08s ease both; }
 .footer        { animation: fadeIn 0.35s 0.12s ease both; }
+
+/* ══════════════════════ UNSUPPORTED DEVICES (MOBILE) ══════════════════════ */
+.unsupported-device {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .unsupported-device {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: var(--bg, #ffffff);
+        z-index: 100000;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        box-sizing: border-box;
+        text-align: center;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .app {
+        display: none !important;
+    }
+}
+
+.unsupported-card {
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.unsupported-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(79, 110, 247, 0.08);
+    color: var(--accent, #4f6ef7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+.unsupported-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text, #1a1d27);
+    margin: 0 0 12px 0;
+    letter-spacing: -0.3px;
+}
+
+.unsupported-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted, #7b7f96);
+    margin: 0;
+}
+
+.unsupported-card p strong {
+    color: var(--accent, #4f6ef7);
+    font-weight: 600;
+}
+
+@keyframes bounce-gentle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}

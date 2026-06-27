@@ -9,7 +9,7 @@ function Header() {
                 className="header-logo"
             />
             <span className="header-name">
-                Switch<span>Case</span>
+                Cases
             </span>
         </header>
     );

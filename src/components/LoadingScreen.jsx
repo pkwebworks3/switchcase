@@ -48,7 +48,7 @@ function LoadingScreen({ onFinished }) {
                 </div>
                 
                 <h1 className="loading-title">
-                    Switch<span>Case</span>
+                    Krix<span>Cases</span>
                 </h1>
                 
                 <p className="loading-subtitle">Preparing text workspace...</p>
