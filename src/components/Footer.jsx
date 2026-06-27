@@ -16,34 +16,23 @@ const InstagramIcon = () => (
     </svg>
 );
 
-const TwitterIcon = () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.259 5.63L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-);
-
 function Footer() {
     return (
         <footer className="footer">
             <div className="footer-links">
-                <a href="https://pkww.netlify.app" target="_blank" rel="noopener noreferrer" className="footer-link">
+                <a href="https://krixweb.vercel.app" target="_blank" rel="noopener noreferrer" className="footer-link">
                     <GlobeIcon />
-                    PK WebWorks
+                    Krix
                 </a>
                 <span className="footer-divider">·</span>
-                <a href="https://www.instagram.com/kirubha.exe" target="_blank" rel="noopener noreferrer" className="footer-link">
+                <a href="https://www.instagram.com/madebykrix/" target="_blank" rel="noopener noreferrer" className="footer-link">
                     <InstagramIcon />
                     Instagram
                 </a>
                 <span className="footer-divider">·</span>
-                <a href="https://x.com/kirubha_2009" target="_blank" rel="noopener noreferrer" className="footer-link">
-                    <TwitterIcon />
-                    Twitter&nbsp;/&nbsp;X
-                </a>
-                <span className="footer-divider">·</span>
                 <span className="badge">v 1.0</span>
             </div>
-            <p className="footer-copy">© 2025 Kirubhananthan Prakash</p>
+            <p className="footer-copy">© 2026 Krix</p>
         </footer>
     );
 }
