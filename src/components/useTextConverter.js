@@ -1,6 +1,6 @@
 export function useTextConverter() {
     const convertText = (inputText, caseType) => {
-        let result = '';
+        let result;
 
         switch (caseType) {
             case 'uppercase':
@@ -12,7 +12,7 @@ export function useTextConverter() {
             case 'sentencecase':
                 result = inputText
                     .toLowerCase()
-                    .replace(/(^\s*\w|[\.\!\?]\s*\w)/g, (c) => c.toUpperCase());
+                    .replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
                 break;
             case 'titlecase':
                 result = inputText
@@ -26,7 +26,7 @@ export function useTextConverter() {
                     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
                     .join(' ');
                 break;
-            case 'togglecase':
+            case 'togglecase': {
                 let toggleFlag = true;
                 result = inputText
                     .split('')
@@ -40,6 +40,7 @@ export function useTextConverter() {
                     })
                     .join('');
                 break;
+            }
             case 'camelcase':
                 result = inputText
                     .toLowerCase()
@@ -62,7 +63,7 @@ export function useTextConverter() {
             case 'kebabcase':
                 result = inputText.toLowerCase().replace(/\s+/g, '-');
                 break;
-            case 'alternatingcase':
+            case 'alternatingcase': {
                 let isUpperCase = true;
                 result = inputText
                     .split('')
@@ -76,6 +77,7 @@ export function useTextConverter() {
                     })
                     .join('');
                 break;
+            }
             default:
                 result = inputText;
         }

@@ -1,144 +1,221 @@
-/* ════════════════════════════════════════════
-   App.css — Full-width wireframe layout
-   Navbar | [Input+Buttons | Output] | Footer
-   ════════════════════════════════════════════ */
+/* ==========================================================================
+   App.css — Apple Liquid Glass Aesthetic
+   ========================================================================== */
 
-/* ── Root wrapper ── */
+/* Main layout wrapper */
 .app {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
     width: 100%;
+    position: relative;
+    z-index: 2;
 }
 
-/* ══════════════════════ NAVBAR ══════════════════════ */
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    padding: 32px 24px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR (Liquid Acrylic Gloss)
+   ========================================================================== */
 .header {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0 24px;
-    height: 52px;
-    background: var(--white);
-    border-bottom: 1.5px solid var(--border);
-    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 68px;
+    background: rgba(10, 12, 22, 0.35);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        0 4px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     position: sticky;
     top: 0;
     z-index: 50;
+    transition: background var(--fast) ease;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
 }
 
 .header-logo {
-    height: 36px;
+    height: 40px;
     width: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-    display: block;
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+    transition: transform var(--mid) var(--ease);
+}
+
+.header-brand:hover .header-logo {
+    transform: rotate(5deg) scale(1.08);
 }
 
 .header-name {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: -0.3px;
     color: var(--text);
+    background: linear-gradient(135deg, #ffffff 40%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.03em;
 }
 
-.header-name span { color: var(--accent); }
+.header-name span {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
 
 .header-tagline {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-/* ══════════════════════ SPLIT PANEL ══════════════════════
-   Full-width, edge-to-edge, divided by a single centre line
-   ══════════════════════════════════════════════════════════ */
+.header-tagline::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 10px var(--success), 0 0 3px var(--success);
+}
+
+/* ==========================================================================
+   WORKSPACE / PIPELINE PANEL
+   ========================================================================== */
 .split-panel {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-bottom: 1.5px solid var(--border);
-    flex: 1;
-    min-height: 0;
+    grid-template-columns: 2.2fr 1.6fr 2.2fr;
+    gap: 28px;
+    align-items: stretch;
 }
 
-/* vertical centre divider */
-.split-panel > * + * {
-    border-left: 1.5px solid var(--border);
-}
-
-/* ── Panel pane ── */
+/* Apple spec Thick Frosted Card */
 .pane {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(35px) saturate(220%);
+    -webkit-backdrop-filter: blur(35px) saturate(220%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
-    min-height: 340px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--mid) ease, box-shadow var(--mid) ease, transform var(--mid) ease;
+    box-shadow: 
+        0 10px 40px 0 rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15); /* Reflective specular highlight */
 }
 
-/* pane top label strip */
+.pane:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        var(--shadow-glow),
+        0 16px 50px 0 rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Pane Label strip */
 .pane-label {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 10px 18px;
-    border-bottom: 1px solid var(--border);
-    background: #fafafa;
+    gap: 10px;
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
     flex-shrink: 0;
 }
 
 .pane-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    flex-shrink: 0;
+    box-shadow: 0 0 10px currentColor, 0 0 3px currentColor;
 }
 
 .pane-label-text {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--text);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
-/* pane char counter */
 .pane-count {
     margin-left: auto;
     font-size: 11px;
     color: var(--muted);
-    opacity: 0.7;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3px 10px;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-/* ── Textarea ── */
+/* Text Editors */
+.textarea-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 #inputText {
     flex: 1;
-    min-height: 0;          /* allow shrink inside flex column */
+    min-height: 320px;
     width: 100%;
     border: none;
     outline: none;
     resize: none;
-    padding: 20px 22px;
+    padding: 24px;
     font-family: var(--font);
     font-size: 15.5px;
-    line-height: 1.7;
+    line-height: 1.8;
     color: var(--text);
     background: transparent;
     caret-color: var(--accent);
+    transition: opacity var(--fast) ease;
 }
 
 #inputText::placeholder {
     color: var(--muted);
-    opacity: 0.5;
+    opacity: 0.45;
 }
 
-/* ── Output ── */
 .output-body {
     flex: 1;
-    padding: 20px 22px;
+    min-height: 320px;
+    padding: 24px;
     font-size: 15.5px;
-    line-height: 1.7;
+    line-height: 1.8;
     color: var(--text);
     word-break: break-word;
     white-space: pre-wrap;
@@ -147,375 +224,502 @@
 
 .output-body.empty {
     color: var(--muted);
-    opacity: 0.45;
+    opacity: 0.5;
     font-style: italic;
 }
 
-/* output action bar — sits at the bottom of the pane */
+/* stats panel */
+.stats-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0px;
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.stat-item {
+    background: transparent;
+    padding: 12px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.stat-label {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   BUTTONS / CONTROL PANEL (Gel/Glass aesthetic)
+   ========================================================================= */
+.btns-vertical-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.case-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+    transition: all var(--fast) var(--ease);
+}
+
+.case-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--grad-primary);
+    opacity: 0;
+    z-index: 1;
+    transition: opacity var(--fast) ease;
+}
+
+.case-btn > * {
+    position: relative;
+    z-index: 2;
+}
+
+.case-btn:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 
+        0 6px 15px rgba(99, 102, 241, 0.25),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.case-btn:hover::before {
+    opacity: 0.15;
+}
+
+.case-btn:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.case-btn.flash {
+    border-color: transparent;
+    color: #ffffff;
+    transform: scale(0.96);
+    box-shadow: 
+        0 8px 20px rgba(99, 102, 241, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.case-btn.flash::before {
+    opacity: 1;
+}
+
+.case-btn svg {
+    flex-shrink: 0;
+    opacity: 0.75;
+    transition: transform var(--fast) ease, opacity var(--fast) ease;
+}
+
+.case-btn:hover svg {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+/* Action bars */
 .output-bar {
     display: flex;
-    gap: 8px;
-    padding: 10px 16px;
-    border-top: 1px solid var(--border);
-    background: #fafafa;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
     justify-content: flex-end;
     flex-shrink: 0;
 }
 
-/* ══════════════════════ BUTTONS INSIDE LEFT PANE ══════════════════════
-   Grid of case-type chips anchored to the bottom of the input column
-   ════════════════════════════════════════════════════════════════════ */
-.btns-inside {
-    border-top: 1.5px solid var(--border);
-    background: #fafafa;
-    padding: 12px 16px 14px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.btns-inside-heading {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btns-inside-heading span {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.btns-inside-heading::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-}
-
-/* 4-column grid — auto-fills, each button equal width */
-.btns-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 7px;
-}
-
-@media (max-width: 900px) {
-    .btns-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 600px) {
-    .btns-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ══════════════════════ ACTION BUTTONS (Copy / Reset) ══════════════════════ */
 .action-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 15px;
-    border-radius: 100px;
-    border: 1.5px solid transparent;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 100px; /* Gel Capsule look */
+    border: 1px solid transparent;
     cursor: pointer;
     font-family: var(--font);
     font-size: 13px;
     font-weight: 600;
-    position: relative;
-    overflow: hidden;
-    transition:
-        transform var(--fast) var(--ease),
-        box-shadow var(--fast) ease,
-        background var(--fast) ease,
-        border-color var(--fast) ease,
-        color var(--fast) ease;
+    transition: all var(--fast) var(--ease);
     outline: none;
     user-select: none;
     white-space: nowrap;
 }
 
-.action-btn svg {
-    flex-shrink: 0;
-    transition: transform var(--mid) var(--ease);
-}
-
-/* filled */
+/* Specular Gel filled button */
 .action-btn-filled {
-    background: var(--accent);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 50%), var(--grad-primary);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(79,110,247,0.25);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 
+        0 6px 18px rgba(99, 102, 241, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .action-btn-filled:hover:not(:disabled) {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 6px 18px rgba(79,110,247,0.32);
-}
-
-.action-btn-filled:hover:not(:disabled) svg {
-    transform: scale(1.2) rotate(-10deg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 50%), var(--grad-primary);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 25px rgba(99, 102, 241, 0.5),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.5),
+        var(--shadow-glow);
 }
 
 .action-btn-filled:active:not(:disabled) {
-    transform: scale(0.94);
-    box-shadow: 0 1px 4px rgba(79,110,247,0.18);
+    transform: translateY(0) scale(0.96);
 }
 
 .action-btn-filled.success {
-    background: var(--success);
-    box-shadow: 0 2px 8px rgba(52,211,153,0.28);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 50%), var(--success);
+    color: #052e16;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 6px 18px rgba(52, 211, 153, 0.35),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+    text-shadow: none;
 }
 
-/* outlined */
+/* Specular Gel outline button */
 .action-btn-outline {
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.05);
     color: var(--text);
-    border-color: var(--border);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .action-btn-outline:hover:not(:disabled) {
-    border-color: var(--danger);
-    color: var(--danger);
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 4px 14px rgba(249,112,102,0.16);
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.action-btn-outline:hover:not(:disabled) svg {
-    transform: rotate(90deg);
+.action-btn-outline.danger-hover:hover:not(:disabled) {
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--danger);
+    box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+        0 4px 15px rgba(248, 113, 113, 0.2);
 }
 
 .action-btn-outline:active:not(:disabled) {
-    transform: scale(0.94);
+    transform: translateY(0) scale(0.96);
 }
 
 .action-btn:disabled {
-    opacity: 0.38;
+    opacity: 0.3;
     cursor: not-allowed;
     transform: none !important;
     box-shadow: none !important;
 }
 
-/* ══════════════════════ CASE CHIP BUTTONS ══════════════════════ */
-.case-btn {
+/* Workspace wrapper */
+.workspace-container {
+    width: 100%;
     display: flex;
+    flex-direction: column;
+}
+
+.mobile-tabs {
+    display: none;
+}
+
+/* Plus File uploader button */
+.plus-btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    width: 100%;          /* fill grid cell */
-    height: 34px;
-    padding: 0 10px;
-    border-radius: 8px;   /* rectangular in grid, not pill */
-    border: 1.5px solid var(--border);
-    background: var(--white);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    color: var(--muted);
     cursor: pointer;
-    font-family: var(--font);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text);
-    position: relative;
-    overflow: hidden;
+    transition: all var(--fast) ease;
+    padding: 0;
+    margin-left: 10px;
     outline: none;
-    user-select: none;
-    white-space: nowrap;
-    transition:
-        transform var(--fast) var(--ease),
-        background var(--fast) ease,
-        border-color var(--fast) ease,
-        color var(--fast) ease,
-        box-shadow var(--fast) ease;
 }
 
-.case-btn:hover {
-    border-color: var(--accent);
-    background: rgba(79,110,247,0.06);
-    color: var(--accent);
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 4px 12px rgba(79,110,247,0.13);
+.plus-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+        0 0 12px rgba(99, 102, 241, 0.35);
+    transform: scale(1.1);
 }
 
-.case-btn:active {
-    transform: scale(0.92);
-    background: rgba(79,110,247,0.12);
-    box-shadow: none;
+.plus-btn:active {
+    transform: scale(0.95);
 }
 
-.case-btn.flash {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
-    transform: scale(0.93);
+.plus-btn svg {
+    display: block;
 }
 
-.case-btn svg {
-    flex-shrink: 0;
-    opacity: 0.55;
-    transition: opacity var(--fast) ease, transform var(--mid) var(--ease);
+#inputText.dragover {
+    background: rgba(99, 102, 241, 0.04) !important;
+    outline: 2px dashed var(--accent) !important;
+    outline-offset: -4px;
 }
 
-.case-btn:hover svg { opacity: 1; transform: scale(1.15); }
-
-/* ══════════════════════ FOOTER ══════════════════════ */
+/* ==========================================================================
+   FOOTER (Liquid Acrylic Gloss)
+   ========================================================================== */
 .footer {
     width: 100%;
-    background: var(--white);
-    border-top: none;         /* border-bottom of btns-panel acts as separator */
-    padding: 22px 24px;
+    background: rgba(10, 12, 22, 0.45);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
+    margin-top: auto;
 }
 
 .footer-links {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
+    gap: 8px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .footer-link {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     font-size: 13px;
     font-weight: 500;
     color: var(--muted);
     text-decoration: none;
-    padding: 5px 12px;
-    border-radius: 100px;
+    padding: 6px 14px;
+    border-radius: 20px;
     border: 1px solid transparent;
-    transition:
-        color var(--fast) ease,
-        border-color var(--fast) ease,
-        background var(--fast) ease,
-        transform var(--fast) var(--ease);
+    transition: all var(--fast) ease;
 }
 
 .footer-link:hover {
-    color: var(--accent);
-    border-color: var(--border);
-    background: rgba(79,110,247,0.05);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
     transform: translateY(-1px);
 }
 
-.footer-link svg { flex-shrink: 0; }
-
 .footer-divider {
-    color: var(--border);
-    font-size: 18px;
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 16px;
     user-select: none;
-    line-height: 1;
 }
 
 .footer-copy {
     font-size: 12px;
     color: var(--muted);
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    background: #f5f6fa;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 3px 10px;
-}
-
-/* ══════════════════════ ANIMATIONS ══════════════════════ */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-.split-panel   { animation: fadeIn 0.35s ease both; }
-.btns-inside   { animation: fadeIn 0.35s 0.08s ease both; }
-.footer        { animation: fadeIn 0.35s 0.12s ease both; }
-
-/* ══════════════════════ UNSUPPORTED DEVICES (MOBILE) ══════════════════════ */
-.unsupported-device {
-    display: none;
-}
-
-@media (max-width: 767px) {
-    .unsupported-device {
-        display: flex;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: var(--bg, #ffffff);
-        z-index: 100000;
-        align-items: center;
-        justify-content: center;
-        padding: 32px 24px;
-        box-sizing: border-box;
-        text-align: center;
-        animation: fadeIn 0.3s ease-out;
-    }
-
-    .app {
-        display: none !important;
-    }
-}
-
-.unsupported-card {
-    max-width: 320px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.unsupported-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    background: rgba(79, 110, 247, 0.08);
-    color: var(--accent, #4f6ef7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    animation: bounce-gentle 2s ease-in-out infinite;
-}
-
-.unsupported-card h2 {
-    font-size: 20px;
+    font-size: 10px;
     font-weight: 700;
-    color: var(--text, #1a1d27);
-    margin: 0 0 12px 0;
-    letter-spacing: -0.3px;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 3px 10px;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-.unsupported-card p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--muted, #7b7f96);
-    margin: 0;
+/* ==========================================================================
+   ANIMATIONS / EFFECTS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.unsupported-card p strong {
-    color: var(--accent, #4f6ef7);
-    font-weight: 600;
-}
+.split-panel { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.footer      { animation: fadeIn 0.4s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @keyframes bounce-gentle {
-    0%, 100% {
-        transform: translateY(0);
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+/* ==========================================================================
+   RESPONSIVENESS (MOBILE & TABLET SUPPORT)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .split-panel {
+        grid-template-columns: 1.8fr 1.4fr 1.8fr;
+        gap: 16px;
     }
-    50% {
-        transform: translateY(-6px);
+    
+    .main-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 860px) {
+    .split-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-tabs {
+        display: flex;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
+        margin-bottom: 16px;
+        width: 100%;
+        box-shadow: 
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+            0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .tab-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--fast) ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        outline: none;
+    }
+    
+    .tab-btn.active {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 50%), var(--grad-primary);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        box-shadow: 
+            0 4px 12px rgba(99, 102, 241, 0.25),
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    }
+    
+    .tab-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 6px var(--success);
+    }
+    
+    .hidden-pane {
+        display: none !important;
+    }
+    
+    .split-panel {
+        grid-template-columns: 1fr !important;
+        gap: 0;
+    }
+    
+    .btns-vertical-stack {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: max-content;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .header {
+        padding: 0 16px;
+        height: 58px;
+    }
+    
+    .header-tagline {
+        display: none;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .action-btn {
+        padding: 0 12px;
+        font-size: 12px;
+    }
+    
+    .btns-vertical-stack {
+        grid-template-columns: 1fr;
     }
 }

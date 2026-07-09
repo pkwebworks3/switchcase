@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const CASES = [
     {
@@ -112,11 +112,12 @@ function ButtonsPanel({ onConvert }) {
     };
 
     return (
-        <div className="btns-inside">
-            <div className="btns-inside-heading">
-                <span>Convert to</span>
+        <>
+            <div className="pane-label">
+                <span className="pane-dot" style={{ color: '#06b6d4', background: '#06b6d4' }} />
+                <span className="pane-label-text">Convert Casing</span>
             </div>
-            <div className="btns-grid">
+            <div className="btns-vertical-stack">
                 {CASES.map(({ type, label, icon }) => (
                     <button
                         key={type}
@@ -124,12 +125,12 @@ function ButtonsPanel({ onConvert }) {
                         onClick={() => handleClick(type)}
                         aria-label={`Convert to ${label}`}
                     >
-                        {icon}
-                        {label}
+                        <span className="btn-icon">{icon}</span>
+                        <span className="btn-label">{label}</span>
                     </button>
                 ))}
             </div>
-        </div>
+        </>
     );
 }
 
